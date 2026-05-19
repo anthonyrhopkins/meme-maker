@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local runtime data — sources + thumbnails live in ~/.meme-maker by default
+.meme-maker/
+
+# Logs / temp render artifacts
+*.log
+/tmp/meme-maker-*
+
+# Optional: ignore output samples if you keep any in the repo
+out/
+samples/
