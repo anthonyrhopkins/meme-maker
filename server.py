@@ -404,12 +404,16 @@ async def recent():
     return load_recent()
 
 @app.delete("/api/recent/{video_id}")
-async def delete_recent(video_id: str):
+async def delete_recent(video_id: str, purge: bool = False):
+    """Remove the entry from the recents index. Source + thumb files are kept
+    by default so a delete from the sidebar can't accidentally destroy data.
+    Pass ?purge=true to also delete the on-disk source and thumbnail."""
     items = [it for it in load_recent() if it["id"] != video_id]
     save_recent(items)
-    for p in list(SOURCES_DIR.glob(f"{video_id}.*")) + list(THUMBS_DIR.glob(f"{video_id}.*")):
-        p.unlink(missing_ok=True)
-    return {"ok": True}
+    if purge:
+        for p in list(SOURCES_DIR.glob(f"{video_id}.*")) + list(THUMBS_DIR.glob(f"{video_id}.*")):
+            p.unlink(missing_ok=True)
+    return {"ok": True, "purged": purge}
 
 @app.get("/api/video/{video_id}")
 async def get_video(video_id: str, request: Request):

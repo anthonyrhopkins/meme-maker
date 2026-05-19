@@ -7,6 +7,22 @@ Captions appear over the video with the classic Impact-font meme look. Live
 in-browser preview, drag-to-edit timing on a visual timeline, optional fades,
 trim, crop, and resolution control — all driven by `ffmpeg` on the backend.
 
+## Screenshots
+
+Empty state — drop a video into the sidebar to begin:
+
+![Empty state](docs/screenshots/01-empty.png)
+
+Loaded state — caption rendered on the preview, before/after blocks on the
+timeline, full editor below:
+
+![Loaded state](docs/screenshots/02-loaded.png)
+
+Crop mode — overlay rectangle on the preview with 8 handles, aspect-lock
+dropdown, dimmed outside region:
+
+![Crop mode](docs/screenshots/03-crop.png)
+
 ## Features
 
 - **Three caption modes** — *Before/After* (one switch timestamp), *Top/Bottom*
